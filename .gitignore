@@ -1,0 +1,12 @@
+.env
+.venv/
+.agents/
+.codex/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+outputs/
+.pytest_cache/
+report.html
+report_files/
+.DS_Store

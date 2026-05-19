@@ -1,0 +1,248 @@
+---
+title: "TargetReader AI: AI-assisted Literature Reading Report"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true
+    code-tools: true
+    number-sections: true
+---
+
+# Overview
+
+TargetReader AI is a beginner-friendly Biochemistry project for reading drug-target literature more effectively. The app accepts a paper title and abstract, produces a structured summary, explains key terms, highlights verification questions, and turns the reading session into study notes.
+
+The project is built around one core principle:
+
+```text
+Structured scientific reading first
+→ optional AI explanation second
+```
+
+This keeps the tool useful as a learning aid while reminding the user that AI-generated summaries can still be incomplete or wrong.
+
+::: {.callout-warning}
+## AI Caution
+The AI-generated summary is a learning aid. It must not replace reading the original paper or verifying important scientific claims.
+:::
+
+# Project Goals
+
+- help a Biochemistry student read dense abstracts faster
+- extract target, method, findings, limitations, and terms to learn
+- distinguish directly stated claims from inferred content
+- support different reading contexts such as manual paste, PMID-linked notes, and citation-plus-abstract workflows
+- make the result polished enough to include in a student portfolio
+
+# Why Scientific Papers Are Difficult
+
+- dense terminology
+- technical assay descriptions
+- implicit limitations
+- risk of over-trusting fluent AI summaries
+
+# Current Workflow
+
+The current app supports:
+
+- `Manual Paste`
+- `PMID / PubMed Paste-Helper`
+- `Citation + Abstract`
+
+It also includes:
+
+- reading-level selection
+- summary cards
+- key-term explanations
+- verification checklist
+- study notes
+- red-flag detection
+- follow-up Q&A
+- Markdown export
+
+# Latest Session
+
+The section below is updated by the app when the user clicks `Generate HTML Report`.
+
+{{< include outputs/reports/latest_session.md >}}
+
+# Example Topics
+
+The current fictional example library covers multiple reading contexts:
+
+- EGFR inhibitor in cancer cells
+- HER2 antibody in breast cancer cells
+- beta-lactamase inhibitor in resistant bacteria
+- PD-L1 blocker in immune-responsive tumor cells
+
+# Example Abstract
+
+## EGFR Example
+
+**Title**
+
+A small-molecule inhibitor reduces EGFR signaling in cancer cells
+
+**Abstract**
+
+This fictional study examined the effect of Compound X on EGFR-mediated signaling in cultured epithelial cancer cells. Cells were treated with increasing concentrations of Compound X, and phosphorylation of downstream signaling proteins was measured using a western blot-based assay. The compound reduced pathway activation in a dose-dependent manner and decreased cell proliferation at higher concentrations. These findings suggest that Compound X may inhibit EGFR-dependent signaling. However, additional studies would be required to evaluate target specificity, off-target toxicity, and whether the observed effects occur in other cell types.
+
+# Summary Output
+
+Below is the kind of structured output the app is designed to generate:
+
+```markdown
+## Research Question
+Whether the intervention changes EGFR-linked biology in the reported system.
+
+## Drug Target
+EGFR
+
+## Biological System
+Cultured cancer cells
+
+## Experimental Methods
+- Western blot-based protein measurement
+- Cell proliferation measurement
+
+## Key Findings
+- Dose-dependent reduction in signaling activity
+- Reduced proliferation at higher concentrations
+
+## Limitations
+- Target specificity is not fully established
+- Off-target toxicity remains unclear
+
+## Terms to Learn
+- EGFR
+- Phosphorylation
+- Western blot
+- Dose-dependent response
+
+## What to Verify Manually
+- Whether the target is identified correctly
+- Whether the method description is explicit or inferred
+- Whether the limitation is stated or inferred
+```
+
+In the current app, this information is also displayed as more readable summary cards instead of only as one long Markdown block.
+
+# Evidence Labels
+
+One of the most useful safety features in the app is the evidence label attached to each section:
+
+- `Directly stated in abstract`
+- `Likely inference`
+- `Unclear / needs verification`
+
+This helps the student avoid treating every clean-sounding statement as equally reliable.
+
+# Key Terms
+
+TargetReader AI converts extracted terms into short explanations for study use.
+
+Example terms from the current sample library include:
+
+- `EGFR`: a receptor involved in growth signaling and often studied in cancer biology
+- `HER2`: a receptor tyrosine kinase important in some breast cancer contexts
+- `beta-lactamase`: an enzyme that can break down beta-lactam antibiotics
+- `PD-L1`: an immune-regulatory ligand that can suppress T-cell activity
+- `ELISA`: a plate-based assay used to measure proteins such as cytokines
+
+# Study Notes
+
+The app generates study notes automatically after a summary is produced.
+
+These include:
+
+- a plain-English takeaway
+- exam-style facts
+- journal club questions
+- terms worth reviewing
+
+This makes the project more useful for coursework and revision, not just summarization.
+
+# Verification Checklist
+
+The verification checklist is intentionally conservative. Example questions include:
+
+- Is the drug target correctly identified?
+- Is the method explicitly stated in the abstract?
+- Did the summary overstate a suggestive finding?
+- Are the listed limitations directly stated or inferred?
+- Is target specificity actually demonstrated?
+
+# Red Flags and Reading Risks
+
+The app also highlights common abstract-reading risks such as:
+
+- no control condition mentioned
+- missing statistical detail
+- unclear target specificity
+- short abstracts with weak context
+- cautious language in the abstract that could be overstated by a summary
+
+# Risks of AI Hallucination
+
+Even when the model produces a clean and confident summary, several things can still go wrong:
+
+- the model may infer a drug target from context rather than direct wording
+- the model may paraphrase a method more confidently than the abstract supports
+- the model may convert a suggestive result into a stronger causal claim
+- the model may list limitations that are scientifically reasonable but not explicitly stated
+
+This is why the project emphasizes verification rather than passive acceptance.
+
+# Source-Aware Reading Support
+
+The app’s input model is still centered on title plus abstract, but it also supports source-aware note keeping:
+
+- `Manual Paste`
+- `PMID / PubMed Paste-Helper`
+- `Citation + Abstract`
+
+This improves traceability without requiring live API fetching or PDF ingestion.
+
+# Limitations
+
+Current limitations include:
+
+- abstract-only reading
+- no full paper or PDF parsing
+- no automated PubMed lookup yet
+- no multi-paper comparison
+- heuristic fallback behavior when the model is unavailable
+
+These limits are acceptable for a learning-focused first version, but they matter scientifically.
+
+# Future Improvements
+
+- richer example library across additional therapeutic areas
+- follow-up Q&A refinement
+- better export formatting
+- support for public abstracts
+- multi-paper comparison
+- future PMID-assisted retrieval workflow
+
+# Screenshots to Add
+
+Before final publication, add screenshots of:
+
+- the main input screen
+- structured summary cards
+- study notes tab
+- red flags tab
+- export tab
+
+These screenshots should later be stored in `assets/screenshots/` and linked from the README or report.
+
+# What I Learned
+
+This project reinforces an important distinction:
+
+- the app structure, workflow, and safety logic are deterministic Python
+- the AI layer helps translate the reading into simpler scientific language
+- the student still owns interpretation, verification, and final judgment
+
+That distinction is exactly what makes the project educational rather than a black-box summarizer.
